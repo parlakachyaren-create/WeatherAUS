@@ -1,5 +1,9 @@
 # WeatherAUS
 
+[![Live Demo](docs/live-demo.svg)](https://weatheraus-ml.streamlit.app/)
+
+Choose a station, date and model in your browser. The [cloud app](https://github.com/parlakachyaren-create/WeatherAUS/tree/streamlit-cloud) uses precomputed results for historical observations. No installation or sign-in required.
+
 [По-русски](README.ru.md) · [Rain classification](notebooks/01_classification.ipynb) · [Weather clusters](notebooks/02_clustering.ipynb) · [Temperature regression](notebooks/03_regression.ipynb)
 
 How often do rain warnings come true? How much does an afternoon observation improve an estimate of the day's high? This project explores **145,460 daily observations from 49 Australian weather stations** using pandas, scikit-learn and a Streamlit app.

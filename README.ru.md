@@ -1,5 +1,9 @@
 # WeatherAUS · Анализ погоды в Австралии
 
+[![Live Demo](docs/live-demo.svg)](https://weatheraus-ml.streamlit.app/)
+
+Выбери станцию, дату и алгоритм прямо в браузере. В [облачной версии](https://github.com/parlakachyaren-create/WeatherAUS/tree/streamlit-cloud) результаты для архивных дат рассчитаны заранее. Установка и регистрация не нужны.
+
 [English](README.md) · [Классификация](notebooks/01_classification.ipynb) · [Кластеризация](notebooks/02_clustering.ipynb) · [Регрессия](notebooks/03_regression.ipynb)
 
 В проекте использованы 145 460 наблюдений с 49 метеостанций Австралии. В приложении на Streamlit можно выбрать станцию, дату и алгоритм, сравнить расчёт с фактической погодой и посмотреть графики за выбранный период.
