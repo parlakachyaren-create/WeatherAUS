@@ -1,0 +1,18 @@
+[theme]
+base = "light"
+primaryColor = "#2665D7"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F2F6FC"
+textColor = "#122947"
+baseRadius = "0.85rem"
+
+[client]
+toolbarMode = "minimal"
+
+[server]
+address = "127.0.0.1"
+port = 8501
+
+[browser]
+serverAddress = "127.0.0.1"
+gatherUsageStats = false

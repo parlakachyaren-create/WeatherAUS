@@ -1,0 +1,22 @@
+# Data and model artifacts
+*.csv
+*.zip
+*.parquet
+*.joblib
+*.pkl
+
+# Local environments and credentials
+.venv/
+venv/
+.env
+.env.*
+.streamlit/secrets.toml
+
+# Editor and Python caches
+.vscode/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.DS_Store
+Thumbs.db

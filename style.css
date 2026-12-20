@@ -1,0 +1,30 @@
+.stMainBlockContainer { max-width: 1090px; padding: 2rem 1.8rem 3rem; }
+[data-testid="stHeader"] {background:transparent; height:2rem;}
+[data-testid="stToolbar"] {top:0;}
+.mast, .brand { display:flex; align-items:center; }
+.mast { justify-content:space-between; flex-wrap:wrap; gap:.3rem; margin-bottom:.45rem; }
+.brand { font-size:1.75rem; font-weight:800; letter-spacing:-1.3px; color:#122947; }
+.brand span {color:#2665d7;}
+.brand i { position:relative; margin:9px 13px 0 0; width:36px; height:15px; background:#2970dc; border-radius:16px; }
+.brand i:before, .brand i:after {content:""; position:absolute; border-radius:50%;}
+.brand i:before {width:20px; height:20px; left:5px; top:-9px; background:#2970dc;}
+.brand i:after {width:17px; height:17px; right:1px; top:-14px; background:#ffba51; z-index:-1;}
+.brand {isolation:isolate;}
+.subtitle {color:#586e86; font-size:.91rem;}
+[data-testid="stWidgetLabel"] p { font-weight:600; color:#40566f; }
+[data-testid="stMetricValue"] {font-size:1.55rem; font-weight:680; letter-spacing:-.7px;}
+[data-testid="stMetricLabel"] p {color:#5d7189; font-size:.86rem;}
+[data-testid="stMetric"] {padding: .7rem .8rem; border-radius:14px; background:#f2f6fc;}
+.summary {background:linear-gradient(124deg,#123b85,#215cc6 90%); border-radius:18px; padding:28px 26px; min-height:318px; color:white; position:relative; overflow:hidden; }
+.summary:after {content:""; position:absolute;right:-100px;top:-145px;width:280px;height:280px;border-radius:50%;border:1px solid #ffffff20;box-shadow:0 0 0 30px #ffffff08,0 0 0 60px #ffffff08;}
+.overline,.explain {font-size:.92rem; color:#d5e6ff;}
+.answer {font-size:clamp(2rem,3.3vw,2.7rem);font-weight:730;line-height:1.15;letter-spacing:-1px;margin:22px 0 8px;}
+.detail {font-size:1.04rem;min-height:44px;}
+.actual {border-top:1px solid #ffffff42; padding-top:19px; margin:14px 0 5px;font-weight:650;font-size:1.15rem;}
+@media (max-width:760px) {
+    .stMainBlockContainer {padding:2.5rem 1rem 2rem;}
+    .summary {min-height:0; padding:20px;}
+    .detail {min-height:0;}
+    .answer {margin-top:12px;}
+    .subtitle {font-size:.81rem;}
+}
