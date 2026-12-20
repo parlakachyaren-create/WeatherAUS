@@ -22,15 +22,15 @@ How often do rain warnings come true? How much does an afternoon observation imp
 
 ## Run the Streamlit app
 
-Use Python 3.12. Download [Rain in Australia](https://www.kaggle.com/datasets/jsphyg/weather-dataset-rattle-package) and extract `weatherAUS.csv` into `data/`. See the [data notes](data/README.md) for the exact file used here.
+This branch runs the interactive demo on Python 3.12. It loads [Rain in Australia](https://www.kaggle.com/datasets/jsphyg/weather-dataset-rattle-package) v2 from Kaggle on first use and verifies the archive against the [CSV checksum](data/README.md). For offline use, place that CSV in `data/`.
 
 ```sh
-git clone https://github.com/parlakachyaren-create/WeatherAUS.git
+git clone -b streamlit-cloud https://github.com/parlakachyaren-create/WeatherAUS.git
 cd WeatherAUS
 python -m venv .venv
 ```
 
-On Windows, run these commands from the project directory after placing the CSV in `data/`.
+On Windows, run these commands from the project directory.
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements-app.txt
@@ -39,13 +39,13 @@ On Windows, run these commands from the project directory after placing the CSV 
 
 On macOS or Linux, use `.venv/bin/python` in place of `.\.venv\Scripts\python.exe`. On Windows, [start_weather.cmd](start_weather.cmd) launches the app after setup.
 
-The interface and notebook explanations are in Russian. Select a station, an observation date and an algorithm. The first request trains the models for that section and caches the results locally. The app uses the historical CSV and runs on your computer.
+The interface and notebook explanations are in Russian. Select a station, an observation date and an algorithm. The demo joins precomputed scores to the verified observations by row ID. To reproduce the scores from the original CSV, run `python build_demo.py --out demo-check` in the app environment.
 
 **Try it.** Choose **Температура** (temperature), **Darwin**, **03.08.2016**, **Линейная** (linear regression) and **11** features. The app shows an estimated maximum of **32.0 °C** against **31.6 °C** measured. Switch to **7** features to see how withholding afternoon measurements and peak gust changes the estimate.
 
 ## Reproduce the analysis
 
-Install [the notebook dependencies](requirements.txt) in the same environment with `python -m pip install -r requirements.txt` using its Python interpreter. Open [notebooks](notebooks/) in VS Code with the Jupyter extension, select the environment and run any notebook from top to bottom. Saved tables and plots are also viewable directly on GitHub.
+For notebook dependencies and interactive training, follow the [main branch instructions](https://github.com/parlakachyaren-create/WeatherAUS/tree/main#reproduce-the-analysis). Saved tables and plots are also viewable directly on GitHub.
 
 - [app.py](app.py) renders the three experiments, model comparisons and the observation archive.
 - [src/weather_data.py](src/weather_data.py) validates columns, dates, station-day uniqueness and rain labels.

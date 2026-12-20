@@ -16,8 +16,8 @@
 
 ## Запуск в Windows
 
-1. Скачай проект через **Code → Download ZIP** и распакуй его или выполни `git clone https://github.com/parlakachyaren-create/WeatherAUS.git`.
-2. Скачай [Rain in Australia](https://www.kaggle.com/datasets/jsphyg/weather-dataset-rattle-package) и помести файл в `data/weatherAUS.csv`. [Версия данных](data/README.md).
+1. Скачай эту ветку через **Code → Download ZIP** и распакуй её или выполни `git clone -b streamlit-cloud https://github.com/parlakachyaren-create/WeatherAUS.git`.
+2. Приложение само скачает [Rain in Australia](https://www.kaggle.com/datasets/jsphyg/weather-dataset-rattle-package) и проверит [версию данных](data/README.md). Для работы без интернета заранее помести файл в `data/weatherAUS.csv`.
 3. Открой папку с `app.py` в VS Code. С Python 3.12 выполни команды в терминале проекта.
 
 ```powershell
@@ -26,12 +26,12 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-Для следующих запусков достаточно открыть [start_weather.cmd](start_weather.cmd). При первом открытии раздела приложение рассчитывает результаты моделей и сохраняет их в локальный кэш.
+Для следующих запусков достаточно открыть [start_weather.cmd](start_weather.cmd). Облачная версия сопоставляет заранее рассчитанные результаты с наблюдениями по номеру строки. Чтобы повторить расчёты с исходным CSV, выполни `python build_demo.py --out demo-check` в окружении приложения.
 
 **Пример.** Открой «Дождь завтра», выбери Sydney, 03.08.2016 и Random Forest. Модель оценила вероятность дождя на 4 августа в 89%. По архиву в этот день действительно шёл дождь. Внизу можно раскрыть «Сравнить алгоритмы» и посмотреть результаты на всём тестовом периоде.
 
 ## Ноутбуки
 
-Для повторения экспериментов установи зависимости командой `.\.venv\Scripts\python.exe -m pip install -r requirements.txt`. В VS Code с расширением Jupyter выбери ядро `.venv` и нажми **Run All** в нужном ноутбуке. Графики и таблицы сохранены внутри файлов.
+Для повторения экспериментов используй [инструкции из основной ветки](https://github.com/parlakachyaren-create/WeatherAUS/blob/main/README.ru.md). Графики и таблицы сохранены внутри файлов.
 
 [Загрузчик](src/weather_data.py) проверяет входные данные. [Код моделей](src/weather_models.py) повторяет итоговые настройки экспериментов. [Приложение](app.py) показывает результаты на исторических датах.

@@ -3,7 +3,11 @@
 from datetime import date
 from hashlib import sha256
 from html import escape
+from io import BytesIO
 from pathlib import Path
+from tempfile import TemporaryDirectory
+from urllib.request import urlopen
+from zipfile import BadZipFile, ZipFile
 
 import altair as alt
 import pandas as pd
@@ -34,15 +38,35 @@ VARIABLES = {
 }
 
 
-@st.cache_data(show_spinner=False)
+DEMO = ROOT / "demo"
+SOURCE = ("https://api.kaggle.com/v1/datasets/download/"
+          "jsphyg/weather-dataset-rattle-package?datasetVersionNumber=2")
+
+
+@st.cache_data(show_spinner="Загружаю и проверяю архив наблюдений…")
 def read_data(version):
-    return load_weather()
+    if DATA_PATH.is_file():
+        raw = DATA_PATH.read_bytes()
+    else:
+        with urlopen(SOURCE, timeout=30) as response:
+            with ZipFile(BytesIO(response.read(10_000_000))) as archive:
+                with archive.open("weatherAUS.csv") as csv:
+                    raw = csv.read(15_000_000)
+    if sha256(raw).hexdigest() != version:
+        raise ValueError("Версия архива отличается от той, на которой рассчитаны прогнозы.")
+    with TemporaryDirectory() as folder:
+        path = Path(folder) / "weatherAUS.csv"
+        path.write_bytes(raw)
+        return load_weather(path)[["Date", "Location", "MinTemp", "MaxTemp", "Rainfall",
+                                   "Humidity3pm", "WindSpeed3pm", "RainTomorrow"]]
 
 
-@st.cache_data(persist="disk", show_spinner="Считаю результаты моделей для архива. Первый запуск займёт около минуты…")
+@st.cache_data(show_spinner=False)
 def experiment(task, version):
-    # При изменении CSV или кода моделей предыдущие результаты больше не подходят.
-    return models.run_experiment(task, read_data(version))
+    data = read_data(version)
+    scores = pd.read_csv(DEMO / f"{task}.csv.gz", index_col="row_id")
+    metrics = pd.read_json(DEMO / f"{task}.json", precise_float=True)
+    return data.loc[scores.index].join(scores, validate="one_to_one"), metrics
 
 
 def number(value, suffix="", digits=1):
@@ -215,18 +239,16 @@ def main():
     task = st.segmented_control("Раздел", list(TASKS), default="rain", required=True,
                                 format_func=TASKS.get, label_visibility="collapsed",
                                 width="stretch", key="task")
-    if not DATA_PATH.is_file():
-        st.error("Для запуска скопируй weatherAUS.csv в папку data рядом с app.py и обнови страницу.")
-        st.stop()
-    version = sha256(DATA_PATH.read_bytes() + Path(models.__file__).read_bytes()
-                     + (ROOT / "src/weather_data.py").read_bytes()).hexdigest()
     try:
+        version = (DEMO / "archive.sha256").read_text(encoding="ascii").strip()
         if task == "archive":
             data = read_data(version)
         else:
             data, metrics = experiment(task, version)
-    except (ValueError, OSError) as exc:
-        st.error(f"Ошибка чтения данных или расчёта модели. {exc}")
+    except (BadZipFile, OSError, KeyError, ValueError) as exc:
+        st.error(f"Не удалось загрузить архив или результаты моделей. {exc}")
+        if st.button("Повторить загрузку"):
+            st.rerun()
         st.stop()
 
     controls = st.columns(4 if task in ("temperature", "archive") else 3)
@@ -280,6 +302,12 @@ def main():
                 st.caption("Precision — доля верных предупреждений, Recall — доля замеченных дождей. LinearSVC выдаёт оценку относительно нуля, у неё нет шкалы вероятности.")
             elif task == "temperature":
                 st.caption("MAE — средняя абсолютная ошибка в градусах. Чем она меньше, тем точнее оценка.")
+
+
+    st.caption("Архив за 2007–2017 годы · [Rain in Australia](https://www.kaggle.com/datasets/jsphyg/weather-dataset-rattle-package) "
+               "· © Commonwealth of Australia, Bureau of Meteorology · Graham Williams, Rattle · Joe Young")
+    st.caption("Результаты моделей рассчитаны заранее по историческим данным. "
+               "[Код и методика на GitHub](https://github.com/parlakachyaren-create/WeatherAUS)")
 
 
 if __name__ == "__main__":
